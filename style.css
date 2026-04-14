@@ -727,76 +727,530 @@ table tbody tr:last-child td {
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+    .hero {
+        padding: 6rem 2rem;
+        min-height: 600px;
+    }
+
     .hero h1 {
-        font-size: 2.5rem;
+        font-size: 3rem;
     }
 
-    .hero-subtitle {
-        font-size: 1.2rem;
-    }
-
-    nav ul {
-        flex-direction: row;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }
-
-    nav a {
-        font-size: 0.85rem;
+    .features h2,
+    .benefits h2,
+    .use-cases h2,
+    .specs h2,
+    .gallery h2,
+    .comparison h2,
+    .cta h2 {
+        font-size: 2.3rem;
     }
 
     .specs-container {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Navegación */
+    nav {
+        padding: 1rem;
+    }
+
+    nav ul {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.8rem;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 4rem 1.5rem;
+        min-height: 500px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
     }
 
     .hero-image {
         width: 200px;
         height: 200px;
+        margin-bottom: 2rem;
+    }
+
+    /* Botones */
+    .btn {
+        padding: 0.9rem 2rem;
+        font-size: 0.9rem;
+        margin: 0.4rem;
+    }
+
+    /* Características */
+    .features,
+    .benefits,
+    .use-cases,
+    .specs,
+    .gallery,
+    .comparison,
+    .cta {
+        padding: 4rem 1.5rem;
     }
 
     .features h2,
+    .benefits h2,
+    .use-cases h2,
     .specs h2,
     .gallery h2,
     .comparison h2,
     .cta h2 {
-        font-size: 2rem;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
     }
 
-    .features-grid {
+    .features-subtitle,
+    .benefits-subtitle,
+    .use-cases-subtitle,
+    .specs-subtitle,
+    .gallery-subtitle,
+    .comparison-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .features-grid,
+    .benefits-grid,
+    .use-cases-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
 
+    .feature-card,
+    .benefit-card,
+    .use-case-card {
+        padding: 1.8rem;
+    }
+
+    .feature-card h3,
+    .benefit-card h3,
+    .use-case-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .feature-card p,
+    .benefit-card p,
+    .use-case-card p {
+        font-size: 0.9rem;
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+    }
+
+    .use-case-icon {
+        font-size: 2rem;
+        width: 50px;
+        height: 50px;
+    }
+
+    /* Especificaciones */
+    .specs-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .spec-item {
+        padding: 1.3rem;
+    }
+
+    .spec-item strong {
+        font-size: 0.95rem;
+    }
+
+    /* Galería */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .gallery-item {
+        height: 180px;
+    }
+
+    /* Tabla */
     table {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
     }
 
-    table th, table td {
-        padding: 1rem;
+    table th,
+    table td {
+        padding: 1rem 0.7rem;
+    }
+
+    .check,
+    .cross {
+        font-size: 1.1rem;
+    }
+
+    /* CTA */
+    .cta h2 {
+        font-size: 1.8rem;
+    }
+
+    .cta p {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 2rem 1.5rem;
+    }
+
+    footer p {
+        font-size: 0.85rem;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+    /* Navegación */
+    nav {
+        padding: 0.8rem;
+    }
+
+    nav ul {
+        gap: 0.3rem;
+    }
+
+    nav a {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.6rem;
+    }
+
+    /* Hero Section */
     .hero {
-        padding: 5rem 1rem;
-        min-height: 500px;
+        padding: 2.5rem 1rem;
+        min-height: 450px;
+    }
+
+    .hero::before {
+        width: 400px;
+        height: 400px;
+        top: -30%;
+        right: -20%;
+    }
+
+    .hero::after {
+        width: 300px;
+        height: 300px;
+        bottom: -20%;
+        left: -10%;
     }
 
     .hero h1 {
         font-size: 1.8rem;
+        margin-bottom: 0.3rem;
     }
 
     .hero-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .hero-description {
+        font-size: 0.85rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-image {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Botones */
+    .btn {
+        display: block;
+        width: 100%;
+        max-width: 250px;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.85rem;
+        margin: 0.3rem auto;
+    }
+
+    /* Secciones */
+    .features,
+    .benefits,
+    .use-cases,
+    .specs,
+    .gallery,
+    .comparison,
+    .cta {
+        padding: 2.5rem 1rem;
+    }
+
+    .features h2,
+    .benefits h2,
+    .use-cases h2,
+    .specs h2,
+    .gallery h2,
+    .comparison h2,
+    .cta h2 {
+        font-size: 1.5rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .features-subtitle,
+    .benefits-subtitle,
+    .use-cases-subtitle,
+    .specs-subtitle,
+    .gallery-subtitle,
+    .comparison-subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 1.8rem;
+    }
+
+    .features-grid,
+    .benefits-grid,
+    .use-cases-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .feature-card,
+    .benefit-card,
+    .use-case-card,
+    .gallery-item {
+        padding: 1.3rem;
+    }
+
+    .gallery-item {
+        height: 150px;
+    }
+
+    .feature-card h3,
+    .benefit-card h3,
+    .use-case-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.7rem;
+    }
+
+    .feature-card p,
+    .benefit-card p,
+    .use-case-card p {
+        font-size: 0.8rem;
+        line-height: 1.6;
+    }
+
+    .feature-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .use-case-header {
+        margin-bottom: 1rem;
+    }
+
+    .use-case-icon {
+        font-size: 1.5rem;
+        width: 45px;
+        height: 45px;
+        margin-right: 0.8rem;
+    }
+
+    .use-case-tag {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.8rem;
+        margin-top: 0.8rem;
+    }
+
+    /* Especificaciones */
+    .specs-container {
+        gap: 1rem;
+    }
+
+    .spec-item {
+        padding: 1rem;
+        border-left-width: 2px;
+    }
+
+    .spec-item strong {
+        font-size: 0.85rem;
+        margin-bottom: 0.3rem;
+    }
+
+    /* Tabla Comparativa */
+    .comparison-table {
+        overflow-x: auto;
+    }
+
+    table {
+        font-size: 0.7rem;
+        min-width: 100%;
+    }
+
+    table th,
+    table td {
+        padding: 0.7rem 0.5rem;
+    }
+
+    table th {
+        font-size: 0.75rem;
+    }
+
+    /* CTA */
+    .cta p {
+        font-size: 0.85rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 1.5rem 1rem;
+    }
+
+    footer p {
+        font-size: 0.75rem;
+        margin-bottom: 0.6rem;
+    }
+
+    footer a {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Navegación muy comprimida */
+    nav ul {
+        gap: 0.2rem;
+    }
+
+    nav a {
+        font-size: 0.65rem;
+        padding: 0.35rem 0.5rem;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 2rem 0.8rem;
+        min-height: 400px;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .hero-description {
+        font-size: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-image {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 1rem;
+    }
+
+    /* Botones */
+    .btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.8rem;
+    }
+
+    /* Secciones */
+    .features,
+    .benefits,
+    .use-cases,
+    .specs,
+    .gallery,
+    .comparison,
+    .cta {
+        padding: 2rem 0.8rem;
+    }
+
+    .features h2,
+    .benefits h2,
+    .use-cases h2,
+    .specs h2,
+    .gallery h2,
+    .comparison h2,
+    .cta h2 {
+        font-size: 1.3rem;
+    }
+
+    .features-subtitle,
+    .benefits-subtitle,
+    .use-cases-subtitle,
+    .specs-subtitle,
+    .gallery-subtitle,
+    .comparison-subtitle {
+        font-size: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-card,
+    .benefit-card,
+    .use-case-card {
+        padding: 1rem;
+    }
+
+    .gallery-item {
+        height: 120px;
+        font-size: 0.75rem;
+    }
+
+    .feature-card h3,
+    .benefit-card h3,
+    .use-case-card h3 {
         font-size: 1rem;
     }
 
-    .btn {
-        display: block;
-        width: 90%;
-        margin: 0.5rem auto;
+    .feature-card p,
+    .benefit-card p,
+    .use-case-card p {
+        font-size: 0.75rem;
     }
 
-    nav ul {
-        gap: 0.5rem;
+    .feature-icon {
+        font-size: 1.8rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .use-case-icon {
+        font-size: 1.2rem;
+        width: 40px;
+        height: 40px;
+    }
+
+    table {
+        font-size: 0.65rem;
+    }
+
+    table th,
+    table td {
+        padding: 0.5rem 0.3rem;
     }
 }
