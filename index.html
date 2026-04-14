@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechPulse - Smartwatch Revolucionario</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,79 +13,155 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
             line-height: 1.6;
-            color: #333;
+            color: #1a1a1a;
+            background: #ffffff;
         }
 
         /* Navegación */
         nav {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 1rem 2rem;
+            background: #ffffff;
+            padding: 1.5rem 2rem;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border-bottom: 1px solid #f0f0f0;
         }
 
         nav ul {
             list-style: none;
             display: flex;
             justify-content: center;
-            gap: 2rem;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         nav a {
-            color: white;
+            color: #1a1a1a;
             text-decoration: none;
             font-weight: 500;
-            transition: opacity 0.3s;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+            position: relative;
         }
 
         nav a:hover {
-            opacity: 0.8;
+            color: #666;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #1a1a1a;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8rem 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            color: #1a1a1a;
+            padding: 10rem 2rem;
             text-align: center;
-            min-height: 600px;
+            min-height: 700px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(26,26,26,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(26,26,26,0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
             animation: slideDown 0.8s ease-out;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
         }
 
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            opacity: 0.95;
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #666;
+            font-weight: 300;
+            animation: slideUp 0.8s ease-out 0.1s forwards;
+            opacity: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            color: #999;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
             animation: slideUp 0.8s ease-out 0.2s forwards;
             opacity: 0;
+            line-height: 1.8;
         }
 
         .hero-image {
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
-            border-radius: 50%;
-            margin: 2rem auto;
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+            border-radius: 20px;
+            margin: 0 auto 3rem;
             animation: float 3s ease-in-out infinite;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            border: 1px solid #f0f0f0;
         }
 
         @keyframes slideDown {
             from {
                 opacity: 0;
-                transform: translateY(-30px);
+                transform: translateY(-40px);
             }
             to {
                 opacity: 1;
@@ -95,7 +172,7 @@
         @keyframes slideUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(40px);
             }
             to {
                 opacity: 1;
@@ -105,97 +182,143 @@
 
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+            50% { transform: translateY(-30px); }
         }
 
         /* Botones */
         .btn {
             display: inline-block;
             padding: 1rem 2.5rem;
-            background: white;
-            color: #667eea;
+            background: #1a1a1a;
+            color: white;
             text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
+            border-radius: 8px;
+            font-weight: 600;
             margin: 0.5rem;
-            transition: all 0.3s;
-            border: 2px solid white;
+            transition: all 0.3s ease;
+            border: 2px solid #1a1a1a;
             cursor: pointer;
             font-size: 1rem;
+            letter-spacing: 0.3px;
         }
 
         .btn:hover {
-            background: transparent;
-            color: white;
+            background: white;
+            color: #1a1a1a;
             transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+        }
+
+        .btn-outline:hover {
+            background: #1a1a1a;
+            color: white;
         }
 
         /* Características */
         .features {
-            padding: 4rem 2rem;
-            background: #f8f9fa;
+            padding: 6rem 2rem;
+            background: #ffffff;
         }
 
         .features h2 {
             text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #667eea;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .features-subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1300px;
             margin: 0 auto;
         }
 
         .feature-card {
             background: white;
-            padding: 2rem;
-            border-radius: 10px;
+            padding: 2.5rem;
+            border-radius: 12px;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f0f0f0;
         }
 
         .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            border-color: #e0e0e0;
         }
 
         .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
         }
 
         .feature-card h3 {
-            color: #667eea;
+            color: #1a1a1a;
             margin-bottom: 1rem;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
         }
 
         .feature-card p {
             color: #666;
             line-height: 1.8;
+            font-size: 0.95rem;
         }
 
         /* Especificaciones Técnicas */
         .specs {
-            padding: 4rem 2rem;
-            background: white;
+            padding: 6rem 2rem;
+            background: #f8f8f8;
         }
 
         .specs h2 {
             text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #667eea;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .specs-subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            font-weight: 300;
         }
 
         .specs-container {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -203,94 +326,185 @@
         }
 
         .spec-item {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            border-left: 4px solid #667eea;
-            border-radius: 5px;
+            background: white;
+            padding: 1.8rem;
+            border-left: 3px solid #1a1a1a;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .spec-item:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            transform: translateX(5px);
         }
 
         .spec-item strong {
-            color: #667eea;
+            color: #1a1a1a;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-item {
+            color: #666;
         }
 
         /* Galería de Imágenes */
         .gallery {
-            padding: 4rem 2rem;
-            background: #f8f9fa;
+            padding: 6rem 2rem;
+            background: white;
         }
 
         .gallery h2 {
             text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #667eea;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .gallery-subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            font-weight: 300;
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
-            max-width: 1200px;
+            max-width: 1300px;
             margin: 0 auto;
         }
 
         .gallery-item {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            height: 200px;
-            border-radius: 10px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+            height: 250px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: #999;
             font-size: 1rem;
             cursor: pointer;
-            transition: transform 0.3s;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e8e8e8;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .gallery-item:hover {
             transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
         }
 
         /* CTA Section */
         .cta {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 4rem 2rem;
+            background: #1a1a1a;
+            padding: 5rem 2rem;
             text-align: center;
             color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
         }
 
         .cta h2 {
-            font-size: 2.2rem;
-            margin-bottom: 1.5rem;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
         }
 
         .cta p {
             font-size: 1.1rem;
-            margin-bottom: 2rem;
-            opacity: 0.95;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            font-weight: 300;
         }
 
         /* Footer */
         footer {
-            background: #2c3e50;
-            color: white;
-            padding: 2rem;
+            background: #f8f8f8;
+            color: #666;
+            padding: 3rem 2rem;
             text-align: center;
+            border-top: 1px solid #e8e8e8;
         }
 
         footer p {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #666;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2rem;
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
             }
 
             nav ul {
-                flex-direction: column;
+                flex-direction: row;
                 gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 0.85rem;
             }
 
             .specs-container {
@@ -298,26 +512,81 @@
             }
 
             .hero-image {
-                width: 150px;
-                height: 150px;
+                width: 200px;
+                height: 200px;
+            }
+
+            .features h2,
+            .specs h2,
+            .gallery h2,
+            .comparison h2,
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            table th, table td {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 5rem 1rem;
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .btn {
+                display: block;
+                width: 90%;
+                margin: 0.5rem auto;
+            }
+
+            nav url {
+                gap: 0.5rem;
             }
         }
 
         /* Comparativa */
         .comparison {
-            padding: 4rem 2rem;
-            background: white;
+            padding: 6rem 2rem;
+            background: #f8f8f8;
         }
 
         .comparison h2 {
             text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #667eea;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .comparison-subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            font-weight: 300;
         }
 
         .comparison-table {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
             overflow-x: auto;
         }
@@ -326,36 +595,46 @@
             width: 100%;
             border-collapse: collapse;
             background: white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             border-radius: 10px;
             overflow: hidden;
         }
 
         table thead {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #1a1a1a;
             color: white;
         }
 
         table th, table td {
             padding: 1.5rem;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.95rem;
+        }
+
+        table th {
+            font-weight: 700;
+            letter-spacing: 0.3px;
         }
 
         table tbody tr:hover {
-            background: #f8f9fa;
+            background: #f8f8f8;
+        }
+
+        table tbody tr:last-child td {
+            border-bottom: none;
         }
 
         .check {
-            color: #27ae60;
-            font-weight: bold;
-            font-size: 1.2rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            font-size: 1.3rem;
         }
 
         .cross {
-            color: #e74c3c;
-            font-weight: bold;
-            font-size: 1.2rem;
+            color: #999;
+            font-weight: 700;
+            font-size: 1.3rem;
         }
     </style>
 </head>
@@ -373,19 +652,22 @@
 
     <!-- Hero Section -->
     <section class="hero" id="inicio">
-        <div class="hero-image"></div>
-        <h1>TechPulse</h1>
-        <p>El Smartwatch que Revoluciona tu Vida</p>
-        <p style="font-size: 1.1rem; animation-delay: 0.4s;">Música a tu muñeca, el mundo en tu pantalla</p>
-        <div>
-            <button class="btn" onclick="alertAction('¡Compra realizada! Somos una demostración.')">Comprar Ahora</button>
-            <button class="btn" onclick="alertAction('¡Más información! Contáctanos.')">Más Información</button>
+        <div class="hero-image">⌚</div>
+        <div class="hero-content">
+            <h1>TechPulse</h1>
+            <p class="hero-subtitle">El Smartwatch que Revoluciona tu Vida</p>
+            <p class="hero-description">Música a tu muñeca, el mundo en tu pantalla. Tecnología de próxima generación en tu muñeca.</p>
+            <div>
+                <button class="btn" onclick="alertAction('¡Compra realizada! Somos una demostración.')">Comprar Ahora</button>
+                <button class="btn btn-outline" onclick="alertAction('¡Más información! Contáctanos.')">Más Información</button>
+            </div>
         </div>
     </section>
 
     <!-- Características principales -->
     <section class="features" id="features">
         <h2>Características Principales</h2>
+        <p class="features-subtitle">Descubre lo que hace especial a TechPulse</p>
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">🎵</div>
@@ -428,6 +710,7 @@
     <!-- Especificaciones técnicas -->
     <section class="specs" id="specs">
         <h2>Especificaciones Técnicas</h2>
+        <p class="specs-subtitle">Tecnología de última generación</p>
         <div class="specs-container">
             <div>
                 <div class="spec-item">
@@ -464,6 +747,7 @@
     <!-- Galería -->
     <section class="gallery" id="gallery">
         <h2>Galería</h2>
+        <p class="gallery-subtitle">Visualiza el diseño moderno de TechPulse</p>
         <div class="gallery-grid">
             <div class="gallery-item" onmouseover="this.textContent='Vista Frontal'" onmouseout="this.textContent=''">[Imagen]</div>
             <div class="gallery-item" onmouseover="this.textContent='Vista Lateral'" onmouseout="this.textContent=''">[Imagen]</div>
@@ -475,6 +759,7 @@
     <!-- Comparativa con Competencia -->
     <section class="comparison">
         <h2>Comparativa del Mercado</h2>
+        <p class="comparison-subtitle">¿Por qué elegir TechPulse?</p>
         <div class="comparison-table">
             <table>
                 <thead>
@@ -529,15 +814,17 @@
 
     <!-- Call to Action -->
     <section class="cta" id="contacto">
-        <h2>¡Únete a la Revolución!</h2>
-        <p>Sé de los primeros en experimentar la tecnología del futuro.</p>
-        <button class="btn" onclick="subscribeNewsletter()">Suscribirse a Noticias</button>
+        <div class="cta-content">
+            <h2>¡Únete a la Revolución!</h2>
+            <p>Sé de los primeros en experimentar la tecnología del futuro.</p>
+            <button class="btn" onclick="subscribeNewsletter()">Suscribirse a Noticias</button>
+        </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2024 TechPulse. Todos los derechos reservados.</p>
-        <p>Síguenos en: <a href="#" style="color: #667eea; text-decoration: none;">Facebook</a> | <a href="#" style="color: #667eea; text-decoration: none;">Twitter</a> | <a href="#" style="color: #667eea; text-decoration: none;">Instagram</a></p>
+        <p>&copy; 2026 TechPulse. Todos los derechos reservados.</p>
+        <p>Síguenos en: <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">Instagram</a></p>
     </footer>
 
     <script>
