@@ -1,3 +1,4 @@
+/* ==================== RESET & DEFAULTS ==================== */
 * {
     margin: 0;
     padding: 0;
@@ -5,72 +6,55 @@
 }
 
 body {
-    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
     line-height: 1.6;
     color: #1a1a1a;
     background: #ffffff;
 }
 
-/* Navegación */
+/* ==================== NAVEGACIÓN ==================== */
 nav {
-    background: #ffffff;
-    padding: 1.5rem 2rem;
     position: sticky;
     top: 0;
+    background: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 0 0 0 rgba(0,0,0,0);
     z-index: 100;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    border-bottom: 1px solid #f0f0f0;
+    transition: box-shadow 0.3s ease;
+}
+
+nav.scrolled {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 nav ul {
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
     max-width: 1400px;
     margin: 0 auto;
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    flex-wrap: wrap;
 }
 
 nav a {
-    color: #1a1a1a;
     text-decoration: none;
-    font-weight: 500;
+    color: #1a1a1a;
+    font-weight: 600;
     font-size: 0.95rem;
-    letter-spacing: 0.3px;
-    transition: all 0.3s ease;
-    position: relative;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease;
 }
 
 nav a:hover {
-    color: #666;
+    border-bottom-color: #1a1a1a;
 }
 
-nav a::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: #1a1a1a;
-    transition: width 0.3s ease;
-}
-
-nav a:hover::after {
-    width: 100%;
-}
-
-/* Hero Section */
+/* ==================== HERO SECTION ==================== */
 .hero {
-    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
-    color: #1a1a1a;
-    padding: 10rem 2rem;
+    padding: 8rem 2rem;
     text-align: center;
-    min-height: 700px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
     position: relative;
     overflow: hidden;
 }
@@ -78,89 +62,82 @@ nav a:hover::after {
 .hero::before {
     content: '';
     position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(26,26,26,0.05) 0%, transparent 70%);
+    width: 500px;
+    height: 500px;
+    background: rgba(26, 26, 26, 0.05);
     border-radius: 50%;
-    z-index: 0;
+    top: -10%;
+    right: -5%;
 }
 
 .hero::after {
     content: '';
     position: absolute;
-    bottom: -30%;
-    left: -5%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(26,26,26,0.03) 0%, transparent 70%);
+    width: 400px;
+    height: 400px;
+    background: rgba(26, 26, 26, 0.03);
     border-radius: 50%;
-    z-index: 0;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
+    bottom: -10%;
+    left: -5%;
 }
 
 .hero h1 {
     font-size: 4rem;
     margin-bottom: 0.5rem;
-    animation: slideDown 0.8s ease-out;
+    color: #1a1a1a;
     font-weight: 800;
     letter-spacing: -1px;
-    line-height: 1.1;
+    position: relative;
+    z-index: 1;
+    animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .hero-subtitle {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
+    font-size: 1.3rem;
     color: #666;
+    margin-bottom: 0.5rem;
     font-weight: 300;
-    animation: slideUp 0.8s ease-out 0.1s forwards;
-    opacity: 0;
-    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
 }
 
 .hero-description {
     font-size: 1.1rem;
-    margin-bottom: 3rem;
     color: #999;
-    max-width: 600px;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
     margin-left: auto;
     margin-right: auto;
-    animation: slideUp 0.8s ease-out 0.2s forwards;
-    opacity: 0;
-    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
 }
 
 .hero-image {
     width: 280px;
     height: 280px;
-    background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
-    border-radius: 20px;
-    margin: 0 auto 3rem;
+    margin: 2rem auto 2rem;
     animation: float 3s ease-in-out infinite;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #f0f0f0;
-    overflow: hidden;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 20px;
+}
+
+.hero div {
+    position: relative;
+    z-index: 1;
 }
 
 @keyframes slideDown {
     from {
         opacity: 0;
-        transform: translateY(-40px);
+        transform: translateY(-30px);
     }
     to {
         opacity: 1;
@@ -171,7 +148,7 @@ nav a:hover::after {
 @keyframes slideUp {
     from {
         opacity: 0;
-        transform: translateY(40px);
+        transform: translateY(30px);
     }
     to {
         opacity: 1;
@@ -180,38 +157,39 @@ nav a:hover::after {
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-30px); }
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
 }
 
-/* Botones */
+/* Button Styles */
 .btn {
-    display: inline-block;
-    padding: 1rem 2.5rem;
+    inline-block:;
+    padding: 1rem 2rem;
     background: #1a1a1a;
     color: white;
+    border: 2px solid #1a1a1a;
     text-decoration: none;
     border-radius: 8px;
     font-weight: 600;
-    margin: 0.5rem;
-    transition: all 0.3s ease;
-    border: 2px solid #1a1a1a;
+    font-size: 0.95rem;
     cursor: pointer;
-    font-size: 1rem;
-    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    margin: 0.5rem;
 }
 
 .btn:hover {
     background: white;
     color: #1a1a1a;
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
 }
 
 .btn-outline {
     background: transparent;
     color: #1a1a1a;
-    border: 2px solid #1a1a1a;
 }
 
 .btn-outline:hover {
@@ -219,10 +197,10 @@ nav a:hover::after {
     color: white;
 }
 
-/* Características */
+/* ==================== FEATURES SECTION ==================== */
 .features {
     padding: 6rem 2rem;
-    background: #ffffff;
+    background: white;
 }
 
 .features h2 {
@@ -239,61 +217,195 @@ nav a:hover::after {
     color: #999;
     font-size: 1.1rem;
     margin-bottom: 4rem;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
     font-weight: 300;
 }
 
 .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2.5rem;
-    max-width: 1300px;
+    max-width: 1200px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
 }
 
 .feature-card {
     background: white;
     padding: 2.5rem;
     border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     border: 1px solid #f0f0f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .feature-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-    border-color: #e0e0e0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
 
 .feature-icon {
     font-size: 3.5rem;
-    margin-bottom: 1.5rem;
-    transition: transform 0.3s ease;
-}
-
-.feature-card:hover .feature-icon {
-    transform: scale(1.1) rotate(5deg);
+    margin-bottom: 1rem;
 }
 
 .feature-card h3 {
-    color: #1a1a1a;
+    font-size: 1.3rem;
     margin-bottom: 1rem;
-    font-size: 1.4rem;
+    color: #1a1a1a;
     font-weight: 700;
-    letter-spacing: -0.3px;
 }
 
 .feature-card p {
     color: #666;
-    line-height: 1.8;
     font-size: 0.95rem;
+    line-height: 1.7;
 }
 
-/* Especificaciones Técnicas */
+/* ==================== BENEFITS SECTION ==================== */
+.benefits {
+    padding: 6rem 2rem;
+    background: #f8f8f8;
+}
+
+.benefits h2 {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.benefits-subtitle {
+    text-align: center;
+    color: #999;
+    font-size: 1.1rem;
+    margin-bottom: 4rem;
+    font-weight: 300;
+}
+
+.benefits-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.benefit-card {
+    background: white;
+    padding: 2.5rem;
+    border-left: 4px solid #1a1a1a;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.benefit-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.benefit-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* ==================== USE CASES SECTION ==================== */
+.use-cases {
+    padding: 6rem 2rem;
+    background: white;
+}
+
+.use-cases h2 {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.use-cases-subtitle {
+    text-align: center;
+    color: #999;
+    font-size: 1.1rem;
+    margin-bottom: 4rem;
+    font-weight: 300;
+}
+
+.use-cases-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.use-case-card {
+    background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.use-case-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.use-case-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.use-case-icon {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.use-case-card h3 {
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.use-case-card p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.use-case-tag {
+    display: inline-block;
+    background: #1a1a1a;
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+/* ==================== SPECIFICATIONS SECTION ==================== */
 .specs {
     padding: 6rem 2rem;
     background: #f8f8f8;
@@ -320,36 +432,30 @@ nav a:hover::after {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
 }
 
 .spec-item {
     background: white;
-    padding: 1.8rem;
-    border-left: 3px solid #1a1a1a;
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    transition: all 0.3s ease;
-}
-
-.spec-item:hover {
-    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-    transform: translateX(5px);
+    padding: 2rem;
+    border-left: 4px solid #1a1a1a;
+    border-radius: 0 8px 8px 0;
 }
 
 .spec-item strong {
-    color: #1a1a1a;
-    font-weight: 700;
     display: block;
+    font-weight: 700;
+    color: #1a1a1a;
     margin-bottom: 0.5rem;
 }
 
-.spec-item {
+.spec-item p {
     color: #666;
+    font-size: 0.95rem;
 }
 
-/* Galería de Imágenes */
+/* ==================== GALLERY SECTION ==================== */
 .gallery {
     padding: 6rem 2rem;
     background: white;
@@ -373,285 +479,202 @@ nav a:hover::after {
 }
 
 .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    max-width: 1300px;
+    max-width: 1200px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
 }
 
 .gallery-item {
-    background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
-    height: 250px;
+    height: 200px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #666 100%);
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #999;
-    font-size: 1rem;
+    color: white;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid #e8e8e8;
-    font-weight: 500;
-    position: relative;
-    overflow: hidden;
-}
-
-.gallery-item::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
 .gallery-item:hover {
     transform: scale(1.05);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
 }
 
-.gallery-item:hover::before {
-    opacity: 1;
+/* ==================== PRODUCT SHEET SECTION ==================== */
+
+.product-sheet {
+    padding: 6rem 2rem;
+    background: #ffffff;
 }
 
-/* CTA Section */
-.cta {
+.product-sheet h2 {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.product-sheet-subtitle {
+    text-align: center;
+    color: #999;
+    font-size: 1.1rem;
+    margin-bottom: 4rem;
+    font-weight: 300;
+}
+
+.product-sheet-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.sheet-column h3 {
     background: #1a1a1a;
-    padding: 5rem 2rem;
-    text-align: center;
     color: white;
-    position: relative;
-    overflow: hidden;
+    padding: 1rem 1.5rem;
+    border-radius: 8px 8px 0 0;
+    font-size: 1.2rem;
+    margin-bottom: 0;
 }
 
-.cta::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
-    z-index: 0;
-}
-
-.cta-content {
-    position: relative;
-    z-index: 1;
-}
-
-.cta h2 {
-    font-size: 2.8rem;
-    margin-bottom: 1rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-}
-
-.cta p {
-    font-size: 1.1rem;
-    margin-bottom: 2.5rem;
-    opacity: 0.9;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.8;
-    font-weight: 300;
-}
-
-/* Footer */
-footer {
-    background: #f8f8f8;
-    color: #666;
-    padding: 3rem 2rem;
-    text-align: center;
-    border-top: 1px solid #e8e8e8;
-}
-
-footer p {
-    margin-bottom: 0.8rem;
-    font-size: 0.95rem;
-}
-
-footer a {
-    color: #1a1a1a;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-footer a:hover {
-    color: #666;
-}
-
-/* Beneficios Section */
-.benefits {
-    padding: 6rem 2rem;
-    background: #f8f8f8;
-}
-
-.benefits h2 {
-    text-align: center;
-    font-size: 2.8rem;
-    margin-bottom: 1rem;
-    color: #1a1a1a;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-}
-
-.benefits-subtitle {
-    text-align: center;
-    color: #999;
-    font-size: 1.1rem;
-    margin-bottom: 4rem;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-    font-weight: 300;
-}
-
-.benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2.5rem;
-    max-width: 1300px;
-    margin: 0 auto;
-}
-
-.benefit-card {
+.sheet-specs {
     background: white;
-    padding: 2.5rem;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    border-left: 4px solid #1a1a1a;
-}
-
-.benefit-card:hover {
-    transform: translateX(10px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-}
-
-.benefit-card h3 {
-    color: #1a1a1a;
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
-    font-weight: 700;
-}
-
-.benefit-card p {
-    color: #666;
-    line-height: 1.8;
-}
-
-/* Use Cases Section */
-.use-cases {
-    padding: 6rem 2rem;
-    background: white;
-}
-
-.use-cases h2 {
-    text-align: center;
-    font-size: 2.8rem;
-    margin-bottom: 1rem;
-    color: #1a1a1a;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-}
-
-.use-cases-subtitle {
-    text-align: center;
-    color: #999;
-    font-size: 1.1rem;
-    margin-bottom: 4rem;
-    font-weight: 300;
-}
-
-.use-cases-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2.5rem;
-    max-width: 1300px;
-    margin: 0 auto;
-}
-
-.use-case-card {
-    background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
-    padding: 2.5rem;
-    border-radius: 12px;
     border: 1px solid #e8e8e8;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
-.use-case-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(26,26,26,0.02) 0%, transparent 100%);
-    z-index: 0;
-}
-
-.use-case-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-}
-
-.use-case-header {
-    position: relative;
-    z-index: 1;
+.spec-row {
     display: flex;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
     align-items: center;
-    margin-bottom: 1.5rem;
 }
 
-.use-case-icon {
-    font-size: 2.5rem;
+.spec-row:last-child {
+    border-bottom: none;
+}
+
+.spec-icon {
+    font-size: 1.5rem;
     margin-right: 1rem;
-    background: white;
-    width: 60px;
-    height: 60px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    min-width: 30px;
+    text-align: center;
 }
 
-.use-case-card h3 {
+.spec-content {
+    flex: 1;
+}
+
+.spec-label {
+    font-weight: 700;
+    color: #1a1a1a;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    display: block;
+}
+
+.spec-value {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Características en Listado */
+.features-checklist {
+    background: #f8f8f8;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-top: 2rem;
+}
+
+.features-checklist h3 {
     color: #1a1a1a;
     font-size: 1.3rem;
+    margin-bottom: 1.5rem;
     font-weight: 700;
-    margin: 0;
 }
 
-.use-case-card p {
+.features-checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.feature-check-item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.feature-check-icon {
+    color: #1a1a1a;
+    font-weight: bold;
+    margin-right: 1rem;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.feature-check-text {
     color: #666;
-    line-height: 1.8;
-    position: relative;
-    z-index: 1;
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
 
-.use-case-tag {
-    display: inline-block;
+/* Tabla General de Especificaciones */
+.specs-final-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.specs-final-table thead {
     background: #1a1a1a;
     color: white;
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    margin-top: 1rem;
-    font-weight: 600;
-    position: relative;
-    z-index: 1;
 }
 
-/* Comparativa */
+.specs-final-table th {
+    padding: 1.3rem 1.5rem;
+    text-align: left;
+    font-weight: 700;
+}
+
+.specs-final-table td {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.specs-final-table tbody tr:hover {
+    background: #f8f8f8;
+}
+
+.specs-final-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.specs-category {
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.specs-value {
+    color: #666;
+}
+
+/* ==================== COMPARISON SECTION ==================== */
 .comparison {
     padding: 6rem 2rem;
     background: #f8f8f8;
@@ -698,12 +721,14 @@ table th, table td {
     padding: 1.5rem;
     text-align: left;
     border-bottom: 1px solid #f0f0f0;
-    font-size: 0.95rem;
 }
 
 table th {
     font-weight: 700;
-    letter-spacing: 0.3px;
+}
+
+table td {
+    color: #666;
 }
 
 table tbody tr:hover {
@@ -717,16 +742,69 @@ table tbody tr:last-child td {
 .check {
     color: #1a1a1a;
     font-weight: 700;
-    font-size: 1.3rem;
 }
 
 .cross {
     color: #999;
-    font-weight: 700;
-    font-size: 1.3rem;
 }
 
-/* Responsive */
+/* ==================== CTA SECTION ==================== */
+.cta {
+    padding: 6rem 2rem;
+    background: white;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.cta p {
+    font-size: 1.1rem;
+    color: #999;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    background: #1a1a1a;
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+footer p {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+footer a {
+    color: #999;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: white;
+}
+
+footer .footer-links {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+/* ==================== MEDIA QUERIES ==================== */
+
 @media (max-width: 1024px) {
     .hero {
         padding: 6rem 2rem;
@@ -751,26 +829,28 @@ table tbody tr:last-child td {
         grid-template-columns: 1fr;
         gap: 1.5rem;
     }
+
+    .product-sheet h2 {
+        font-size: 2.5rem;
+    }
 }
 
 @media (max-width: 768px) {
     /* Navegación */
     nav {
-        padding: 1rem;
+        padding: 0.8rem;
     }
 
     nav ul {
-        gap: 0.5rem;
-        flex-wrap: wrap;
-        justify-content: flex-start;
+        gap: 1rem;
     }
 
     nav a {
         font-size: 0.8rem;
-        padding: 0.5rem 0.8rem;
+        padding: 0.2rem 0.4rem;
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
         padding: 4rem 1.5rem;
         min-height: 500px;
@@ -778,33 +858,24 @@ table tbody tr:last-child td {
 
     .hero h1 {
         font-size: 2.2rem;
-        margin-bottom: 0.5rem;
     }
 
     .hero-subtitle {
         font-size: 1rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .hero-description {
-        font-size: 0.95rem;
-        margin-bottom: 2rem;
     }
 
     .hero-image {
         width: 200px;
         height: 200px;
-        margin-bottom: 2rem;
     }
 
     /* Botones */
     .btn {
-        padding: 0.9rem 2rem;
-        font-size: 0.9rem;
-        margin: 0.4rem;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.85rem;
     }
 
-    /* Características */
+    /* Secciones */
     .features,
     .benefits,
     .use-cases,
@@ -823,23 +894,14 @@ table tbody tr:last-child td {
     .comparison h2,
     .cta h2 {
         font-size: 1.8rem;
-        margin-bottom: 1rem;
-    }
-
-    .features-subtitle,
-    .benefits-subtitle,
-    .use-cases-subtitle,
-    .specs-subtitle,
-    .gallery-subtitle,
-    .comparison-subtitle {
-        font-size: 0.95rem;
-        margin-bottom: 2.5rem;
+        margin-bottom: 0.8rem;
     }
 
     .features-grid,
     .benefits-grid,
-    .use-cases-grid {
-        grid-template-columns: 1fr;
+    .use-cases-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
     }
 
@@ -849,84 +911,39 @@ table tbody tr:last-child td {
         padding: 1.8rem;
     }
 
-    .feature-card h3,
-    .benefit-card h3,
-    .use-case-card h3 {
-        font-size: 1.2rem;
-    }
-
-    .feature-card p,
-    .benefit-card p,
-    .use-case-card p {
-        font-size: 0.9rem;
-    }
-
-    .feature-icon {
-        font-size: 2.5rem;
-    }
-
-    .use-case-icon {
-        font-size: 2rem;
-        width: 50px;
-        height: 50px;
-    }
-
-    /* Especificaciones */
-    .specs-container {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    .spec-item {
-        padding: 1.3rem;
-    }
-
-    .spec-item strong {
-        font-size: 0.95rem;
-    }
-
-    /* Galería */
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-    }
-
     .gallery-item {
-        height: 180px;
+        height: 150px;
     }
 
-    /* Tabla */
-    table {
-        font-size: 0.8rem;
-    }
-
-    table th,
-    table td {
+    table th, table td {
         padding: 1rem 0.7rem;
     }
 
-    .check,
-    .cross {
-        font-size: 1.1rem;
+    /* Product Sheet */
+    .product-sheet {
+        padding: 4rem 1.5rem;
     }
 
-    /* CTA */
-    .cta h2 {
-        font-size: 1.8rem;
+    .product-sheet h2 {
+        font-size: 2rem;
     }
 
-    .cta p {
-        font-size: 0.95rem;
-        margin-bottom: 2rem;
+    .sheet-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
     }
 
-    /* Footer */
-    footer {
-        padding: 2rem 1.5rem;
+    .features-checklist-grid {
+        grid-template-columns: 1fr;
     }
 
-    footer p {
-        font-size: 0.85rem;
+    .specs-final-table {
+        font-size: 0.9rem;
+    }
+
+    .specs-final-table th,
+    .specs-final-table td {
+        padding: 1rem 1.2rem;
     }
 }
 
@@ -945,45 +962,23 @@ table tbody tr:last-child td {
         padding: 0.4rem 0.6rem;
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
         padding: 2.5rem 1rem;
         min-height: 450px;
     }
 
-    .hero::before {
-        width: 400px;
-        height: 400px;
-        top: -30%;
-        right: -20%;
-    }
-
-    .hero::after {
-        width: 300px;
-        height: 300px;
-        bottom: -20%;
-        left: -10%;
-    }
-
     .hero h1 {
         font-size: 1.8rem;
-        margin-bottom: 0.3rem;
     }
 
     .hero-subtitle {
         font-size: 0.95rem;
-        margin-bottom: 0.4rem;
-    }
-
-    .hero-description {
-        font-size: 0.85rem;
-        margin-bottom: 1.5rem;
     }
 
     .hero-image {
         width: 150px;
         height: 150px;
-        margin-bottom: 1.5rem;
     }
 
     /* Botones */
@@ -1015,17 +1010,6 @@ table tbody tr:last-child td {
     .comparison h2,
     .cta h2 {
         font-size: 1.5rem;
-        margin-bottom: 0.8rem;
-    }
-
-    .features-subtitle,
-    .benefits-subtitle,
-    .use-cases-subtitle,
-    .specs-subtitle,
-    .gallery-subtitle,
-    .comparison-subtitle {
-        font-size: 0.85rem;
-        margin-bottom: 1.8rem;
     }
 
     .features-grid,
@@ -1038,8 +1022,7 @@ table tbody tr:last-child td {
 
     .feature-card,
     .benefit-card,
-    .use-case-card,
-    .gallery-item {
+    .use-case-card {
         padding: 1.3rem;
     }
 
@@ -1047,99 +1030,45 @@ table tbody tr:last-child td {
         height: 150px;
     }
 
-    .feature-card h3,
-    .benefit-card h3,
-    .use-case-card h3 {
-        font-size: 1.1rem;
-        margin-bottom: 0.7rem;
+    /* Product Sheet */
+    .product-sheet {
+        padding: 3rem 1rem;
     }
 
-    .feature-card p,
-    .benefit-card p,
-    .use-case-card p {
+    .product-sheet h2 {
+        font-size: 1.3rem;
+    }
+
+    .product-sheet-subtitle {
         font-size: 0.8rem;
-        line-height: 1.6;
+        margin-bottom: 2rem;
     }
 
-    .feature-icon {
-        font-size: 2rem;
-        margin-bottom: 1rem;
-    }
-
-    .use-case-header {
-        margin-bottom: 1rem;
-    }
-
-    .use-case-icon {
-        font-size: 1.5rem;
-        width: 45px;
-        height: 45px;
-        margin-right: 0.8rem;
-    }
-
-    .use-case-tag {
-        font-size: 0.7rem;
-        padding: 0.3rem 0.8rem;
-        margin-top: 0.8rem;
-    }
-
-    /* Especificaciones */
-    .specs-container {
+    .sheet-grid {
+        grid-template-columns: 1fr;
         gap: 1rem;
     }
 
-    .spec-item {
-        padding: 1rem;
-        border-left-width: 2px;
+    .sheet-column h3 {
+        font-size: 1rem;
     }
 
-    .spec-item strong {
-        font-size: 0.85rem;
-        margin-bottom: 0.3rem;
+    .spec-row {
+        padding: 0.8rem 1rem;
     }
 
-    /* Tabla Comparativa */
-    .comparison-table {
-        overflow-x: auto;
+    .specs-final-table {
+        font-size: 0.8rem;
     }
 
-    table {
-        font-size: 0.7rem;
-        min-width: 100%;
-    }
-
-    table th,
-    table td {
-        padding: 0.7rem 0.5rem;
-    }
-
-    table th {
-        font-size: 0.75rem;
-    }
-
-    /* CTA */
-    .cta p {
-        font-size: 0.85rem;
-        margin-bottom: 1.5rem;
-    }
-
-    /* Footer */
-    footer {
-        padding: 1.5rem 1rem;
-    }
-
-    footer p {
-        font-size: 0.75rem;
-        margin-bottom: 0.6rem;
-    }
-
-    footer a {
-        font-size: 0.75rem;
+    .specs-final-table th,
+    .specs-final-table td {
+        padding: 0.8rem;
     }
 }
 
 @media (max-width: 480px) {
-    /* Navegación muy comprimida */
+    /* Navegación */
     nav ul {
         gap: 0.2rem;
     }
@@ -1159,25 +1088,9 @@ table tbody tr:last-child td {
         font-size: 1.5rem;
     }
 
-    .hero-subtitle {
-        font-size: 0.85rem;
-    }
-
-    .hero-description {
-        font-size: 0.75rem;
-        margin-bottom: 1rem;
-    }
-
     .hero-image {
         width: 120px;
         height: 120px;
-        margin-bottom: 1rem;
-    }
-
-    /* Botones */
-    .btn {
-        padding: 0.7rem 1.2rem;
-        font-size: 0.8rem;
     }
 
     /* Secciones */
@@ -1201,14 +1114,11 @@ table tbody tr:last-child td {
         font-size: 1.3rem;
     }
 
-    .features-subtitle,
-    .benefits-subtitle,
-    .use-cases-subtitle,
-    .specs-subtitle,
-    .gallery-subtitle,
-    .comparison-subtitle {
-        font-size: 0.75rem;
-        margin-bottom: 1.5rem;
+    .features-grid,
+    .benefits-grid,
+    .use-cases-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
     }
 
     .feature-card,
@@ -1217,40 +1127,39 @@ table tbody tr:last-child td {
         padding: 1rem;
     }
 
-    .gallery-item {
-        height: 120px;
-        font-size: 0.75rem;
-    }
-
-    .feature-card h3,
-    .benefit-card h3,
-    .use-case-card h3 {
-        font-size: 1rem;
-    }
-
-    .feature-card p,
-    .benefit-card p,
-    .use-case-card p {
-        font-size: 0.75rem;
-    }
-
-    .feature-icon {
-        font-size: 1.8rem;
-        margin-bottom: 0.8rem;
-    }
-
-    .use-case-icon {
-        font-size: 1.2rem;
-        width: 40px;
-        height: 40px;
-    }
-
     table {
         font-size: 0.65rem;
     }
 
-    table th,
-    table td {
+    table th, table td {
         padding: 0.5rem 0.3rem;
+    }
+
+    /* Product Sheet */
+    .product-sheet {
+        padding: 2rem 0.8rem;
+    }
+
+    .product-sheet h2 {
+        font-size: 1.2rem;
+    }
+
+    .sheet-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .features-checklist-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .specs-final-table {
+        font-size: 0.7rem;
+    }
+
+    .specs-final-table th,
+    .specs-final-table td {
+        padding: 0.6rem;
     }
 }
